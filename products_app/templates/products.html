@@ -1,0 +1,118 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}AI Inventory – Features{% endblock %}
+
+{% block content %}
+  <section class="features">
+    <div class="container">
+      <h2>All Features Included</h2>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>Forecast Engine</h3>
+          <ul>
+            <li>7/14/30-day SKU forecasts</li>
+            <li>Seasonality aware</li>
+            <li>Confidence intervals</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Upload & Validation</h3>
+          <ul>
+            <li>CSV/Excel Import</li>
+            <li>Error detection</li>
+            <li>Duplicate handling</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Inventory Policy</h3>
+          <ul>
+            <li>Auto Safety Stock</li>
+            <li>Reorder Point (ROP)</li>
+            <li>Suggested Order Qty</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Reports & Export</h3>
+          <ul>
+            <li>PDF/CSV exports</li>
+            <li>Share-ready insights</li>
+            <li>Filterable dashboards</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>Alerts</h3>
+          <ul>
+            <li>Low stock notifications</li>
+            <li>Reorder reminders</li>
+            <li>Custom severity levels</li>
+          </ul>
+        </div>
+        <div class="feature-box">
+          <h3>POH Mini-Charts</h3>
+          <ul>
+            <li>30-day SKU trend</li>
+            <li>Projected on-hand view</li>
+            <li>Quick scan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .features {
+      padding: 4rem 2rem;
+      background-color: #fef2e7;
+    }
+
+    .features .container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-box {
+      background: rgba(216, 201, 207, 0.942);
+      padding: .15rem;
+      border-radius: 4ch;
+      box-shadow: 1 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .feature-box ul li {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .features h2 {
+        font-size: 2rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+{% endblock %}

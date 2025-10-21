@@ -1,0 +1,85 @@
+{% extends 'layouts/base_dash.html' %}
+
+{% block content %}
+<main>
+    <div class="topbar">
+        <div class="brand">
+            <div class="badge">AI Inventory</div>
+            <div class="title">Products · Update Product</div>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Add / Update Form -->
+    <section class="panel">
+        <h3>Add / Edit Product</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div style="flex:1">
+                    <label>SKU</label>
+                    {{ form.sku }}
+                </div>
+                <div style="flex:1">
+                    <label>Name</label>
+                    {{ form.name }}
+                </div>
+            </div>
+            <div class="row" style="margin-top:8px">
+                <div style="flex:1">
+                    <label>On-Hand Qty</label>
+                    {{ form.on_hand }}
+                </div>
+                <div style="flex:1">
+                    <label>Unit Price</label>
+                    {{ form.unit_price }}
+                </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn primary" type="submit">Save / Update</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Product List -->
+    <section class="panel">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3>Product List</h3>
+            <form method="get">
+                <input name="q" value="{{ query }}" placeholder="Search SKU/Name" style="min-width:220px"/>
+                <button class="btn" type="submit">Search</button>
+            </form>
+        </div>
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SKU</th><th>Name</th><th>On-Hand</th><th>Price</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.sku }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.on_hand }}</td>
+                        <td>{{ product.unit_price }}</td>
+                        <td>{% if product.is_active %}Active{% else %}Inactive{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" style="text-align:center;">No products found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}

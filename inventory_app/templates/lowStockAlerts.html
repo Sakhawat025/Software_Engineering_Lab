@@ -1,0 +1,57 @@
+{% extends 'layouts/base_dash.html' %}
+
+{% block content %}
+<main>
+    <div class="topbar">
+        <div class="brand">
+            <div class="badge">AI Inventory</div>
+            <div class="title">Inventory · Low Stock Alerts</div>
+        </div>
+    </div>
+
+    <!-- Threshold input -->
+    <section class="panel">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row" style="align-items:center; gap:10px;">
+                <b>Threshold</b>
+                <input name="threshold" type="number" value="{{ threshold }}" min="0" style="width:120px"/>
+                <button class="btn" type="submit">Refresh</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Low Stock Table -->
+    <section class="panel">
+        <h4>Items below threshold</h4>
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Name</th>
+                        <th>On-Hand</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if low_stock_items %}
+                        {% for item in low_stock_items %}
+                        <tr>
+                            <td>{{ item.sku }}</td>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td style="color:red;">Low Stock</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align:center;">No items below threshold</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}

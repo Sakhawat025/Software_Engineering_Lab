@@ -1,0 +1,68 @@
+{% extends 'layouts/base_dash.html' %}
+
+{% block content %}
+<main>
+    <div class="topbar">
+        <div class="brand">
+            <div class="badge">AI Inventory</div>
+            <div class="title">Inventory · Stock Out</div>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h3>Issue Items (Stock Out)</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="row">
+                <div style="flex:2">
+                    <label>SKU</label>
+                    {{ form.stock_in }}
+                </div>
+                <div style="flex:1">
+                    <label>Qty</label>
+                    {{ form.quantity }}
+                </div>
+                <div style="flex:1">
+                    <label>Warehouse</label>
+                    {{ form.warehouse }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div style="flex:2">
+                    <label>Reason / Ref</label>
+                    {{ form.reason }}
+                </div>
+            </div>
+
+            <div style="margin-top:8px">
+                <button class="btn primary" type="submit">Post Issue</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h4>Current Inventory</h4>
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                    <tr><th>SKU</th><th>Name</th><th>On-Hand</th><th>Price</th></tr>
+                </thead>
+                <tbody>
+                    {% for stock in stockin_list %}
+                    <tr>
+                        <td>{{ stock.sku }}</td>
+                        <td>{{ stock.name }}</td>
+                        <td>{{ stock.quantity }}</td>
+                        <td>{{ stock.unit_cost }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}

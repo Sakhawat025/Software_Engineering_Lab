@@ -1,0 +1,66 @@
+{% extends 'layouts/base_dash.html' %}
+
+{% block content %}
+<main>
+    <div class="topbar">
+        <div class="brand">
+            <div class="badge">AI Inventory</div>
+            <div class="title">Inventory · Stock In</div>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h3 style="margin:0 0 8px">Receive Items</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="btn primary" type="submit">Post Receipt</button>
+        </form>
+    </section>
+
+    <!-- Optional: Display success/error messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="panel">
+        <h4 style="margin:0 0 8px">Draft</h4>
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>SKU</th>
+                        <th>Name</th>
+                        <th>WH</th>
+                        <th>Qty</th>
+                        <th>Cost</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="draft">
+                    <!-- Here you can loop through existing stock-in entries if needed -->
+                    {% for stock in stockin_list %}
+                    <tr>
+                        <td>{{ stock.id }}</td>
+                        <td>{{ stock.sku }}</td>
+                        <td>{{ stock.name }}</td>
+                        <td>{{ stock.warehouse }}</td>
+                        <td>{{ stock.quantity }}</td>
+                        <td>{{ stock.unit_cost }}</td>
+                        <td>{{ stock.total_cost }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}

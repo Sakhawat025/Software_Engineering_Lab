@@ -1,0 +1,52 @@
+{% extends 'layouts/base_dash.html' %}
+
+{% block content %}
+<main>
+    <div class="topbar">
+        <div class="brand">
+            <div class="badge">AI Inventory</div>
+            <div class="title">Products · Product List</div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <section class="panel">
+        <div class="row" style="justify-content:space-between; align-items:center;">
+            <h3>All Products</h3>
+            <form method="get" style="margin:0;">
+                <input name="q" type="search" placeholder="Search by SKU or Name" value="{{ query }}" />
+                <button class="btn" type="submit">Search</button>
+            </form>
+        </div>
+
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Name</th>
+                        <th>On-Hand</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.sku }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.on_hand }}</td>
+                        <td>{{ product.unit_price }}</td>
+                        <td>{% if product.is_active %}Active{% else %}Inactive{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align:center;">No products found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,335 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %}AI Inventory — Inventory{% endblock %}
+
+{% block content %}
+<!-- ===== Page-scoped CSS (kept inside content so it always loads) ===== -->
+<style>
+  :root{
+    --peach-0:#fff8f5; --peach-1:#ffe6dc; --peach-2:#ffd4c6;
+    --ink:#1c120e; --ink-2:#2a1a14;
+    --text:#151515; --muted:#555; --white:#fff;
+  }
+  #inventory .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Soft peach backdrop only for middle */
+  #inventory .bg{
+    position:relative;
+    background:linear-gradient(180deg,var(--peach-0) 0%, var(--peach-1) 55%, var(--peach-2) 100%);
+    padding-bottom:54px;
+  }
+  #inventory .bg::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(800px 420px at 88% 14%, rgba(255,188,170,.22), transparent 60%),
+      radial-gradient(600px 320px at 12% 86%, rgba(255,175,155,.18), transparent 60%);
+    mix-blend-mode:multiply;
+  }
+
+  /* Hero */
+  #inventory .inv-hero{position:relative; z-index:1; padding:46px 0 14px; text-align:center}
+  #inventory .inv-hero h1{margin:0 0 8px; font-size:clamp(1.2rem,2.2vw,1.6rem); color:#1f1f1f; font-weight:800}
+  #inventory .inv-hero p{margin:0;color:#666}
+
+  /* Window/mock */
+  #inventory .mockwrap{z-index:1; position:relative; padding:16px 0 54px}
+  #inventory .mockshot{
+    display:block; width:100%; max-width:1040px; margin:0 auto;
+    border-radius:22px; background:#fff; border:1px solid rgba(0,0,0,.06);
+    box-shadow:0 20px 44px rgba(255,164,140,.22);
+  }
+  #inventory .mockshot .topbar{
+    height:46px; background:linear-gradient(180deg,#fff,#faf4f2);
+    border-bottom:1px solid rgba(0,0,0,.06);
+    display:flex; align-items:center; gap:8px; padding:0 14px;
+    border-top-left-radius:22px; border-top-right-radius:22px
+  }
+  #inventory .dot{width:10px;height:10px;border-radius:999px;background:#ffc1b3;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  #inventory .mockgrid{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:16px}
+
+  /* Sidebar */
+  #inventory .side{
+    border:1px solid rgba(0,0,0,.06);
+    border-radius:18px; padding:12px;
+    background:linear-gradient(180deg,#ffa85f,#ff9a54 55%,#ff914e 100%);
+    box-shadow:0 10px 18px rgba(255,140,80,.18) inset, 0 8px 20px rgba(255,140,80,.12);
+  }
+  #inventory .side .pill{
+    display:flex; align-items:center; gap:.6rem;
+    padding:14px 16px; border-radius:16px;
+    background:#fff; color:#1d1d1d; font-weight:800;
+    border:1px solid rgba(0,0,0,.06); margin-bottom:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,.04);
+  }
+  #inventory .side .list{display:grid;gap:12px}
+  #inventory .side .item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px; border-radius:16px;
+    background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10));
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff; backdrop-filter:blur(2px); font-weight:800;
+    transition:background .2s ease, transform .08s ease;
+  }
+  #inventory .side .item:hover{background:linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.16)); transform:translateY(-1px)}
+  #inventory .side .item.is-active{
+    background:linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.20));
+    border-color:rgba(255,255,255,.75);
+  }
+  #inventory .side .left{display:flex; align-items:center; gap:.6rem}
+  #inventory .side .ico{
+    width:28px; height:28px; border-radius:10px; display:grid; place-items:center;
+    background:rgba(255,255,255,.9); color:#ff7c3a; font-size:16px; box-shadow:0 1px 2px rgba(0,0,0,.06) inset
+  }
+  #inventory .side .lbl{letter-spacing:.2px; text-shadow:0 1px 0 rgba(0,0,0,.12)}
+  #inventory .side .arr{opacity:.9}
+
+  /* Right content */
+  #inventory .content{display:grid;gap:14px}
+  #inventory .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  #inventory .card{
+    border:1px solid rgba(0,0,0,.08); border-radius:12px; padding:14px;
+    background:linear-gradient(180deg,#fff,#fff9f6);
+    box-shadow:0 2px 6px rgba(0,0,0,.03)
+  }
+  #inventory .card .n{font-weight:900; font-size:1.05rem}
+  #inventory .mini{
+    height:120px;border:1px solid rgba(0,0,0,.06);border-radius:12px;
+    background:linear-gradient(180deg,#ffe5dc,#ffe9e2);
+    position:relative;overflow:hidden
+  }
+  #inventory .mini::after{content:"";position:absolute;inset:12px;border-radius:8px;background:linear-gradient(90deg,#ffd0c3,#ffe4dc);opacity:.36}
+  #inventory .table{border:1px solid rgba(0,0,0,.06);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+  #inventory table{width:100%;border-collapse:separate;border-spacing:0}
+  #inventory thead th{ text-align:left;padding:12px 14px;font-size:.9rem;color:#5a463e;background:linear-gradient(180deg,#ffffff,#fff2ec);border-bottom:1px solid rgba(0,0,0,.06);user-select:none}
+  #inventory tbody td{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.05);font-size:.96rem}
+  #inventory tbody tr:last-child td{border-bottom:0}
+
+  @media (max-width:980px){
+    #inventory .cards{grid-template-columns:repeat(2,1fr)}
+    #inventory .mockgrid{grid-template-columns:1fr}
+  }
+</style>
+
+<main id="inventory" role="main" aria-labelledby="inv-title">
+  <div class="bg">
+    <section class="inv-hero">
+      <div class="container">
+        <h1 id="inv-title">Inventory overview made clear.</h1>
+        <p>Track on-hand, 30-day demand, and AI-suggested reorder points—at a glance.</p>
+      </div>
+    </section>
+
+    <section class="mockwrap">
+      <div class="container">
+        <figure class="mockshot" aria-label="Inventory mock screenshot">
+          <div class="topbar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+
+          <div class="mockgrid">
+            <!-- Sidebar -->
+            <aside class="side" aria-label="Sidebar">
+              <div class="pill"><span class="ico">🏠</span><span class="lbl">Dashboard</span></div>
+              <div class="list" role="list">
+                <div class="item is-active" role="listitem" tabindex="0" aria-pressed="true">
+                  <div class="left"><span class="ico">📦</span><span class="lbl">Inventory</span></div>
+                  <span class="arr" aria-hidden="true">›</span>
+                </div>
+                <div class="item" role="listitem" tabindex="0">
+                  <div class="left"><span class="ico">🛒</span><span class="lbl">Products</span></div>
+                  <span class="arr" aria-hidden="true">›</span>
+                </div>
+                <div class="item" role="listitem" tabindex="0">
+                  <div class="left"><span class="ico">📈</span><span class="lbl">Forecasting</span></div>
+                  <span class="arr" aria-hidden="true">›</span>
+                </div>
+                <div class="item" role="listitem" tabindex="0">
+                  <div class="left"><span class="ico">💬</span><span class="lbl">Support &amp; Help</span></div>
+                  <span class="arr" aria-hidden="true">›</span>
+                </div>
+                <div class="item" role="listitem" tabindex="0">
+                  <div class="left"><span class="ico">🚪</span><span class="lbl">Logout</span></div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Content -->
+            <div class="content">
+              <div class="cards" aria-label="Inventory summary cards">
+                <div class="card" aria-label="Total SKUs"><div class="n">142</div><div>Total SKUs</div></div>
+                <div class="card" aria-label="Reorder needed"><div class="n">18</div><div>Reorder needed</div></div>
+                <div class="card" aria-label="Average MAPE"><div class="n">5.8%</div><div>Avg MAPE</div></div>
+                <div class="card" aria-label="Risk 30 days"><div class="n">12</div><div>Risk (30d)</div></div>
+              </div>
+
+              <div class="mini" title="POH / forecast micro chart"></div>
+
+              <div class="table" role="region" aria-label="Inventory table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">SKU</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">On-hand</th>
+                      <th scope="col">Forecast 30d</th>
+                      <th scope="col">ROP</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>SKU-1001</b></td><td>Classic T-Shirt</td><td>84</td><td>120</td><td>95</td><td>ROP near</td></tr>
+                    <tr><td><b>SKU-2040</b></td><td>Wireless Mouse</td><td>32</td><td>150</td><td>110</td><td>Risk</td></tr>
+                    <tr><td><b>SKU-3305</b></td><td>Ceramic Mug</td><td>260</td><td>180</td><td>90</td><td>Healthy</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== Page JS (inside content so it always loads) ===== -->
+<script>
+(() => {
+  const root = document.querySelector('#inventory');
+  if (!root) return;
+
+  /* Sidebar active state */
+  const sideItems = root.querySelectorAll('.side .item');
+  const ACTIVE_KEY = 'aiinv.sidebar.active';
+  let activeIdx = Number(localStorage.getItem(ACTIVE_KEY));
+  if (Number.isNaN(activeIdx)) activeIdx = [...sideItems].findIndex(x=>x.classList.contains('is-active'));
+  if (activeIdx < 0) activeIdx = 0;
+
+  function setActive(idx){
+    sideItems.forEach((el, i) => {
+      el.classList.toggle('is-active', i === idx);
+      el.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+    });
+    localStorage.setItem(ACTIVE_KEY, idx);
+  }
+
+  sideItems.forEach((el, idx) => {
+    el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    el.addEventListener('click', () => setActive(idx));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(idx); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); sideItems[Math.min(idx+1, sideItems.length-1)].focus(); }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); sideItems[Math.max(idx-1, 0)].focus(); }
+    });
+  });
+  setActive(Math.max(0, Math.min(activeIdx, sideItems.length-1)));
+
+  /* Sparkline in .mini */
+  const mini = root.querySelector('.mini');
+  function getTableSeries(){
+    const rows = Array.from(root.querySelectorAll('tbody tr'));
+    const onHands   = rows.map(r => parseFloat(r.cells[2]?.innerText || ''));
+    const forecasts = rows.map(r => parseFloat(r.cells[3]?.innerText || ''));
+    const series = [];
+    for (let i = 0; i < Math.max(onHands.length, forecasts.length); i++){
+      if (!Number.isNaN(onHands[i]))   series.push(onHands[i]);
+      if (!Number.isNaN(forecasts[i])) series.push(forecasts[i]);
+    }
+    return series.length ? series : [120,110,130,95,100,140,105,115,125,90,98,135];
+  }
+
+  function renderSparkline(){
+    if (!mini) return;
+    mini.querySelectorAll('canvas.spark').forEach(c => c.remove());
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'spark';
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    canvas.style.margin = '12px';
+    canvas.style.pointerEvents = 'none';
+    canvas.setAttribute('aria-hidden','true');
+    mini.appendChild(canvas);
+
+    const dpr = window.devicePixelRatio || 1;
+    const cw = mini.clientWidth - 24;
+    const ch = mini.clientHeight - 24;
+    canvas.width = Math.max(1, cw * dpr);
+    canvas.height = Math.max(1, ch * dpr);
+    canvas.style.width = cw + 'px';
+    canvas.style.height = ch + 'px';
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const data = getTableSeries();
+    const pad = 8;
+    const w = cw - pad*2;
+    const h = ch - pad*2;
+    const min = Math.min(...data);
+    const max = Math.max(...data);
+    const x = i => pad + (i/(data.length-1)) * w;
+    const y = v => pad + (1 - (v - min) / (max - min || 1)) * h;
+
+    // grid
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+    [0.25,0.5,0.75].forEach(g => { ctx.beginPath(); ctx.moveTo(pad, pad + g*h); ctx.lineTo(pad+w, pad + g*h); ctx.stroke(); });
+
+    // line
+    ctx.beginPath(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,120,72,0.9)';
+    ctx.moveTo(x(0), y(data[0])); for (let i=1;i<data.length;i++) ctx.lineTo(x(i), y(data[i])); ctx.stroke();
+
+    // fill
+    const grd = ctx.createLinearGradient(0, pad, 0, pad+h);
+    grd.addColorStop(0,'rgba(255,120,72,0.18)'); grd.addColorStop(1,'rgba(255,120,72,0.00)');
+    ctx.lineTo(pad+w, pad+h); ctx.lineTo(pad, pad+h); ctx.closePath(); ctx.fillStyle = grd; ctx.fill();
+  }
+  renderSparkline();
+  let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(renderSparkline, 160); }, { passive:true });
+
+  /* Sortable table */
+  const table = root.querySelector('table');
+  if (table && table.tHead && table.tBodies[0]) {
+    const thead = table.tHead, tbody = table.tBodies[0];
+    const headers = Array.from(thead.rows[0].cells);
+    let sortState = { idx: -1, dir: 1 }; // 1 asc, -1 desc
+
+    headers.forEach((th, idx) => {
+      th.style.cursor = 'pointer'; th.tabIndex = 0; th.setAttribute('role','button');
+      th.addEventListener('click', () => sortBy(idx));
+      th.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); sortBy(idx); }});
+    });
+
+    function isNumericColumn(i){
+      const rows = Array.from(tbody.rows);
+      return rows.every(r => {
+        const t = (r.cells[i]?.innerText || '').replace(/[^\d.\-]/g,'').trim();
+        return t === '' || !Number.isNaN(parseFloat(t));
+      });
+    }
+    function sortBy(i){
+      const rows = Array.from(tbody.rows);
+      const numeric = isNumericColumn(i);
+      const dir = (sortState.idx === i ? -sortState.dir : 1);
+      sortState = { idx: i, dir };
+
+      headers.forEach(h => h.removeAttribute('aria-sort'));
+      headers[i].setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+
+      rows.sort((a,b) => {
+        const Araw = a.cells[i]?.innerText?.trim() ?? '';
+        const Braw = b.cells[i]?.innerText?.trim() ?? '';
+        if (numeric){
+          const A = parseFloat(Araw.replace(/[^\d.\-]/g,'')) || 0;
+          const B = parseFloat(Braw.replace(/[^\d.\-]/g,'')) || 0;
+          return (A - B) * dir;
+        }
+        return Araw.localeCompare(Braw, undefined, { numeric:true, sensitivity:'base' }) * dir;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      renderSparkline();
+    }
+  }
+})();
+</script>
+{% endblock %}
