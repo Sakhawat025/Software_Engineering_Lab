@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login – AI Inventory</title>
+  <style>
+    /* CSS code as you provided earlier, remains the same */
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e5e7eb;
+      --field:#f8fafc;
+      --field-focus:#eef2ff;
+      --btn:#0f1b66;          /* deep indigo */
+      --btn2:#17228a;         /* hover */
+      --accent:#06b6d4;       /* cyan accent */
+      --shadow:0 20px 40px rgba(2,6,23,.08);
+      --r:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      min-height:100vh;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text); background:var(--bg);
+      display:grid; place-items:center; padding:24px;
+    }
+
+    .shell{
+      width:min(1100px,100%);
+      display:grid; grid-template-columns:1.05fr 1fr; gap:36px;
+      align-items:stretch;
+    }
+
+    /* Form card (left) */
+    .card{
+      border:1px solid var(--line); border-radius:var(--r);
+      background:#fff; box-shadow:var(--shadow); padding:26px 24px;
+    }
+    h1{margin:0 0 8px;font-size:26px}
+    .lead{margin:0 0 18px;color:var(--muted)}
+    .google{
+      width:100%; height:46px; border-radius:24px; border:1px solid var(--line);
+      background:#fff; display:flex; align-items:center; justify-content:center;
+      gap:10px; cursor:pointer; font-weight:700;
+    }
+    .gicon{width:18px;height:18px}
+    .sep{height:1px;background:var(--line);margin:18px 0}
+
+    label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
+    .input{
+      width:100%; height:44px; border:1px solid var(--line); border-radius:12px;
+      background:var(--field); padding:0 12px; font-size:15px; outline:0;
+    }
+    .input:focus{border-color:#c7d2fe;background:var(--field-focus);box-shadow:0 0 0 3px rgba(199,210,254,.5)}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 14px}
+    .check{display:flex; align-items:center; gap:8px; color:#0b1220}
+    .check input{width:18px;height:18px;accent-color:var(--btn)}
+    .link{color:#0f1b66; text-decoration:none; font-weight:800}
+    .btn{
+      width:100%; height:48px; border:0; border-radius:14px; cursor:pointer;
+      background:linear-gradient(180deg,var(--btn),var(--btn2)); color:#fff; font-weight:800;
+    }
+    .btn:hover{filter:brightness(1.03)}
+    .alt{text-align:center; color:var(--muted); margin-top:10px}
+    .alt a{color:var(--btn2); text-decoration:none; font-weight:800}
+
+    /* Illustration (right) */
+    .art{
+      border:1px solid var(--line); border-radius:var(--r);
+      background:linear-gradient(180deg,#fff,#fbfcff); box-shadow:var(--shadow);
+      display:grid; place-items:center; overflow:hidden; position:relative;
+      min-height:460px;
+    }
+    .art::before{
+      content:""; position:absolute; inset:-18% -28% auto auto; height:360px; width:460px;
+      background:radial-gradient(200px 120px at 22% 28%, rgba(6,182,212,.18), transparent 60%),
+                 radial-gradient(220px 140px at 80% 62%, rgba(23,34,138,.12), transparent 60%);
+      transform:rotate(-12deg);
+    }
+    .art svg{max-width:88%; height:auto; z-index:1}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .shell{grid-template-columns:1fr}
+      .art{min-height:300px}
+    }
+  </style>
+</head>
+<body>
+
+<main class="shell">
+  <!-- Left: Login form -->
+  <section class="card" aria-label="Login">
+    <h1>Login</h1>
+    <p class="lead">See your growth and get support!</p>
+
+    <!-- Google Sign-In (Optional) -->
+    <button class="google" type="button">
+      <svg class="gicon" viewBox="0 0 48 48">
+        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12S17.4 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.8 6.1 29.7 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/>
+        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.4 16.1 18.7 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.8 6.1 29.7 4 24 4 15.3 4 7.9 9.5 6.3 14.7z"/>
+        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.3-5.2l-6.2-5.1C29 35.8 26.7 36 24 36c-5.2 0-9.6-3.4-11.3-8l-6.5 5C7.9 38.4 15.4 44 24 44z"/>
+        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.3 3.6-5.6 6-11.3 6-6.6 0-12-5.4-12-12S17.4 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.8 6.1 29.7 4 24 4c-11.1 0-20 8.9-20 20s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/>
+      </svg>
+      Sign in with Google
+    </button>
+
+    <div class="sep"></div>
+
+    <!-- Login Form -->
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <label for="email">Email*</label>
+      <input class="input" id="email" name="email" type="email" placeholder="Enter your email" autocomplete="username" required>
+
+      <label for="pwd">Password*</label>
+      <input class="input" id="pwd" name="password" type="password" placeholder="minimum 8 characters" minlength="8" autocomplete="current-password" required>
+
+      <div class="row">
+        <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+        <a class="link" href="#">Forgot password?</a>
+      </div>
+
+      <button class="btn" type="submit">Login</button>
+      <p class="alt">Not registered yet? <a href="{% url 'sign_up' %}">Create a new account</a></p>
+    </form>
+  </section>
+
+  <!-- Right: Illustration -->
+  <section class="art" aria-hidden="true">
+    <!-- Illustration -->
+    <svg viewBox="0 0 760 520">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#17228a"/>
+        </linearGradient>
+      </defs>
+      <rect x="90" y="110" rx="18" ry="18" width="580" height="300" fill="#eef2ff" stroke="#e5e7eb"/>
+      <rect x="180" y="170" rx="14" ry="14" width="170" height="110" fill="#ffffff" stroke="#e5e7eb"/>
+      <rect x="410" y="150" rx="14" ry="14" width="200" height="150" fill="#ffffff" stroke="#e5e7eb"/>
+      <rect x="230" y="310" rx="10" ry="10" width="120" height="60" fill="#ffffff" stroke="#e5e7eb"/>
+      <path d="M215 230 L290 180 L290 230 Z" fill="url(#g1)" opacity=".9"/>
+      <rect x="450" y="190" width="50" height="90" rx="8" fill="#06b6d4" opacity=".35"/>
+      <rect x="510" y="170" width="50" height="110" rx="8" fill="#17228a" opacity=".35"/>
+      <rect x="570" y="208" width="50" height="72" rx="8" fill="#06b6d4" opacity=".35"/>
+      <circle cx="610" cy="130" r="20" fill="#06b6d4" opacity=".25"/>
+      <circle cx="240" cy="340" r="12" fill="#17228a" opacity=".2"/>
+      <circle cx="260" cy="150" r="10" fill="#06b6d4" opacity=".2"/>
+    </svg>
+  </section>
+</main>
+
+</body>
+</html>

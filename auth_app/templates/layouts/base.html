@@ -1,0 +1,204 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}AI Inventory{% endblock %}</title>
+
+  <!-- CSS styles directly included -->
+  <style>
+    /* ===== THEME: peach + warm brown ===== */
+    :root{
+      --peach-bg:#ffe9e1;  /* soft peach base like sample */
+      --ink:#1c120e;       /* footer bg */
+      --ink-2:#2a1a14;     /* footer border */
+      --text:#151515;
+      --muted:#555;
+      --white:#fff;
+    }
+
+    /* Base / layout (sticky footer) */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;flex-direction:column;min-height:100vh;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:var(--peach-bg);
+      position:relative; /* for micro design layer */
+      overflow-x:hidden;
+    }
+    main{flex:1}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+    /* ===== Header (center nav) ===== */
+    .header{
+      position:sticky;top:0;z-index:2;
+      background:rgba(255,255,255,.55);backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
+    .brand{display:flex;align-items:center;gap:.55rem}
+    .logoimg{
+      height:34px;width:auto;display:block;
+      border-radius:8px;
+      background:#ffffff;
+      padding:2px 4px;
+      box-shadow:0 2px 6px rgba(0,0,0,.05);
+    }
+    .nav{display:flex;gap:28px;align-items:center;justify-content:center;position:relative}
+    .nav > a,
+    .nav > .dropdown > button{
+      color:#222;text-decoration:none;font-weight:700;padding:.35rem .5rem;border-radius:8px;
+      background:transparent;border:0;cursor:pointer;font:inherit;
+    }
+    .nav > a:hover,
+    .nav > .dropdown > button:hover{background:rgba(0,0,0,.06)}
+
+    /* Dropdown styling to make it look like the photo */
+    .menu {
+      display: none;
+      position: absolute;
+      background-color: var(--white);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      top: 40px;
+      left: 0;
+      width: 200px;
+    }
+
+    .dropdown:hover .menu {
+      display: block;
+    }
+
+    .menu a {
+      display: block;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: var(--text);
+      background-color: var(--white);
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .menu a:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* ===== Footer ===== */
+    footer{
+      background:var(--ink);color:#efefef;z-index:1;position:relative;
+      border-top:1px solid var(--ink-2);
+    }
+    footer::before{
+      content:"";position:absolute;top:-24px;left:0;right:0;height:24px;
+      background:linear-gradient(180deg, rgba(28,18,14,0) 0%, rgba(28,18,14,.65) 70%, var(--ink) 100%);
+    }
+
+    .footer-inner{max-width:1180px;margin:0 auto;padding:22px 20px}
+    .social{
+      display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+    }
+    .iconbtn{
+      width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .icon{width:20px;height:20px;fill:#fff}
+    .links{
+      display:flex;justify-content:center;flex-wrap:wrap;row-gap:10px;
+      border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .links a{
+      color:#f3f3f3;text-decoration:none;font-weight:700;padding:14px;
+    }
+    .links a + a{border-left:1px solid rgba(255,255,255,.25)}
+    .links a:hover{color:#ffd4c6}
+    .copy{color:#bfbfbf;text-align:center;padding:12px 0 6px;font-size:.92rem}
+
+    @media (max-width:900px){
+      .nav{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container row">
+      <div class="brand">
+        <img class="logoimg" src="{% static 'images/ai-inventory-logo.png' %}" alt="AI Inventory Logo"/>
+        <b>AI Inventory</b>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="{% url 'products_app:products' %}">Products</a>
+        <div class="dropdown">
+          <button aria-haspopup="true" aria-expanded="false" aria-controls="customers-menu">
+            Customers <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div id="customers-menu" class="menu" role="menu">
+            <a role="menuitem" href="{% url 'customerStories' %}">Customer Stories</a>
+            <a role="menuitem" href="{% url 'userCommunity' %}">User Community</a>
+          </div>
+        </div>
+        <a href="{% url 'pricing_app:pricing_plan' %}">Pricing</a>
+        <a href="{% url 'inventory_app:inventory' %}">Inventory</a>
+      </nav>
+
+      <div class="right"><a class="login" href="{% url 'sign_in' %}">Sign in</a></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <!-- Social Media Links -->
+      <div class="social" aria-label="Social media">
+        <a class="iconbtn" href="https://www.facebook.com/share/1BDFt8UZrh/" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M22 12.1A10 10 0 1 0 10.7 22v-7h-2.1v-2.9h2.1V9.5c0-2 1.2-3.1 3-3.1.9 0 1.8.1 2.1.1v2.4h-1.2c-1.2 0-1.5.7-1.5 1.4v1.9h2.7l-.4 2.9h-2.3V22A10 10 0 0 0 22 12.1z"/>
+          </svg>
+        </a>
+        <a class="iconbtn" href="https://www.instagram.com/bhuiyanvibes?igsh=ZWprM2twZWgyMGlt" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.6.6.3 1 .7 1.3 1.3.3.5.5 1.2.6 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.6 2.4a3 3 0 0 1-1.3 1.3c-.5.3-1.2.5-2.4.6-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.6a3 3 0 0 1-1.3-1.3c-.3-.5-.5-1.2-.6-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.6-2.4A3 3 0 0 1 4.2 3.4c.5-.3 1.2-.5 2.4-.6C7.9 2.6 8.3 2.6 12 2.6m0 1.8c-3.1 0-3.5 0-4.7.1-.9 0-1.4.2-1.7.3-.4.2-.6.4-.8.8-.1.3-.3.8-.3 1.7-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 .9.2 1.4.3 1.7.2.4.4.6.8.8.3.1.8.3 1.7.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9 0 1.4-.2 1.7-.3.4-.2.6-.4.8-.8.1-.3.3-.8.3-1.7.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-.9-.2-1.4-.3-1.7-.2-.4-.4-.6-.8-.8-.3-.1-.8-.3-1.7-.3-1.2-.1-1.6-.1-4.9-.1m0 2.7a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8m0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2m5-1.8a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>
+          </svg>
+        </a>
+        <a class="iconbtn" href="https://x.com/ShahnewazShahi4?t=EB7aDfd0EYSbwQuK8opMOQ&s=09" aria-label="X" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M3 3h4.6l5.3 7.1L18.8 3H21l-7.3 9.8L21.7 21h-4.7l-6-7.9L8 16.6 4.2 21H3l7.9-10.6L3 3z"/>
+          </svg>
+        </a>
+        <a class="iconbtn" href="https://www.linkedin.com/in/sakhawat-hossain-71a534331/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3Bh5IKjzddRriwg6um74GjZg%3D%3D" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.9h.1c.5-.9 1.8-2.1 3.8-2.1 4.1 0 4.9 2.7 4.9 6.1V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="links" aria-label="Footer links">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'contact_us' %}">Contact Us</a>
+        <a href="{% url 'security' %}">Security</a>
+        <a href="{% url 'terms_service' %}">Terms of Service</a>
+        <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+        <a href="{% url 'cookies' %}">Cookie Policy</a>
+        <a href="{% url 'gdpr_compliance' %}">GDPR Compliance</a>
+      </div>
+
+      <!-- Copy Right -->
+      <div class="copy">© 2025, AI Inventory. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

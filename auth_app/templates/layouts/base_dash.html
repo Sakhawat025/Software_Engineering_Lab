@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}AI Inventory{% endblock %}</title>
+    <!-- Link to the CSS in the static folder -->
+    <link rel="stylesheet" href="{% static 'theme-warm.css' %}">
+    {% block styles %}
+    {% endblock %}
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside>
+            <div class="user">
+                <div class="avatar" id="avatar"><span>U</span></div>
+                <div class="user-name" id="userName">User Name</div>
+                <div class="user-role">Member</div>
+                <div class="photo-change">
+                    <label for="photoInput">Change photo</label>
+                    <input id="photoInput" type="file" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <nav>
+                <a class="nav-item" href="{% url 'dashboard' %}"><span class="icon">🏠</span>Home</a>
+                <div class="group open" id="grp-inv">
+                    <div class="g-head"><div class="left">📦 <b>Inventory</b></div><span class="caret">›</span></div>
+                    <div class="sub" hidden>
+                        <a href="{% url 'inventory_app:stock_in' %}">• Stock In</a>
+                        <a href="{% url 'inventory_app:stock_out' %}">• Stock Out</a>
+                        <a href="{% url 'inventory_app:low_stock_alerts' %}">• Low Stock Alerts</a>
+                    </div>
+                </div>
+                <div class="group" id="grp-prod">
+                    <div class="g-head"><div class="left">🛒 <b>Products</b></div><span class="caret">›</span></div>
+                    <div class="sub" hidden>
+                        <a href="{% url 'products_app:product_list' %}">• Product List</a>
+                        <a href="{% url 'products_app:update_product' %}">• Update Product</a>
+                    </div>
+                </div>
+                <div class="group" id="grp-fore">
+                    <div class="g-head"><div class="left">📈 <b>Forecasting</b></div><span class="caret">›</span></div>
+                    <div class="sub" hidden>
+                        <a href="{% url 'forecast:ai_forecast_page' %}">• Demand Forecast</a>
+                    </div>
+                </div>
+                <div class="group" id="grp-help">
+                    <div class="g-head"><div class="left">💬 <b>Support & Help</b></div><span class="caret">›</span></div>
+                    <div class="sub" hidden>
+                        <a href="{% url 'help_center' %}">• Help Center</a>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="g-head" id="logoutBtn"><div class="left">🚪 <b>Logout</b></div></div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- Link to the JS file in the static folder -->
+    <script src="{% static 'base_dash.js' %}"></script>
+</body>
+</html>

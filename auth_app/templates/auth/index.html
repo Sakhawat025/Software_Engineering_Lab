@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}AI Inventory — Home{% endblock %}
+
+{% block content %}
+<style>
+  /* === Home Hero (scoped) === */
+  #home-hero{
+    position:relative; isolation:isolate;
+    min-height:72vh;
+    display:grid; place-items:center;
+    padding:7rem 1rem 6rem;
+    background:linear-gradient(180deg,#fff1ec 0%, #ffe3d8 55%, #ffd6c8 100%);
+  }
+  #home-hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(900px 420px at 88% 14%, rgba(255,188,170,.22), transparent 60%),
+      radial-gradient(700px 360px at 12% 86%, rgba(255,175,155,.18), transparent 60%);
+    mix-blend-mode:multiply;
+  }
+  #home-hero .container{max-width:1080px;margin:0 auto;padding:0 20px;text-align:center}
+  #home-hero h1{
+    margin:0; font-weight:800;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    letter-spacing:.2px; color:#1c1c1c;
+  }
+  #home-hero .sub{
+    margin-top:.6rem;
+    font-size:clamp(.95rem,1.6vw,1.05rem);
+    color:var(--muted, #6b6b6b);
+  }
+</style>
+
+<section id="home-hero" aria-label="Intro">
+  <div class="container">
+    <h1>Simplify your inventory planning with AI-powered forecasts.</h1>
+    <p class="sub">Upload sales data • get 7/14/30-day demand • see ROP/EOQ suggestions.</p>
+  </div>
+</section>
+{% endblock %}

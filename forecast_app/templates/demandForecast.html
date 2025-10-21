@@ -1,0 +1,163 @@
+{% extends "layouts/base_dash.html" %}
+{% load static %}
+
+{% block title %}Product Demand Forecast{% endblock %}
+{% block page_title %}Product Demand Forecast{% endblock %}
+
+{% block content %}
+  <!-- CSRF fallback (cookie না থাকলে এখান থেকে টোকেন নেওয়া হবে) -->
+  <form id="csrf-init" style="display:none">{% csrf_token %}</form>
+
+  <!-- Upload & Run -->
+  <section class="panel">
+    <h3 style="margin:0 0 10px">Upload CSV (date, product(or sku), qty)</h3>
+
+    <div class="upload" id="drop" style="display:flex; gap:12px; align-items:center;">
+      <!-- label → file picker -->
+      <label for="csv" id="browseBtn" class="btn" role="button" tabindex="0">Choose CSV</label>
+
+      <!-- কিছু ব্রাউজারে text/csv লাগতে পারে -->
+      <input id="csv" name="csv" type="file" accept=".csv,text/csv" style="display:none" />
+
+      <span id="chosen" class="muted"></span>
+      <button id="run" type="button" class="cta">⏩ Run Forecast</button>
+    </div>
+
+    <div id="msg" class="muted" style="margin-top:8px"></div>
+  </section>
+
+  <!-- Results -->
+  <section class="panel">
+    <h3 style="margin:0 0 10px">Forecast Table</h3>
+    <div class="tbl">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Forecast Date</th>
+            <th class="right">Predicted Quantity</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td colspan="3" class="muted">Upload a CSV and run forecast.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .right { text-align:right; }
+  .upload.drag { outline:2px dashed #aaa; background:#fafafa; padding:8px; border-radius:8px; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const RUN_URL = "{% url 'forecast_app:product_db_run' %}";
+  console.log("RUN_URL =", RUN_URL);
+
+  // --- CSRF helper (cookie → fallback hidden input) ---
+  function getCSRF() {
+    const m = document.cookie.match('(^|;)\\s*csrftoken\\s*=\\s*([^;]+)'); 
+    if (m) return m.pop();
+    const el = document.querySelector('input[name="csrfmiddlewaretoken"]');
+    return el ? el.value : "";
+  }
+
+  // --- DOM refs ---
+  const fileInput = document.getElementById('csv');
+  const browseBtn = document.getElementById('browseBtn');
+  const chosen    = document.getElementById('chosen');
+  const drop      = document.getElementById('drop');
+  const msg       = document.getElementById('msg');
+  const tbody     = document.getElementById('rows');
+  let pickedFile  = null;
+
+  // Fallback: কিছু কেসে label[for] না কাজ করলে ম্যানুয়ালি click
+  browseBtn.addEventListener('click', (e) => { e.preventDefault(); fileInput.click(); });
+
+  // ফাইল সিলেক্ট
+  fileInput.addEventListener('change', () => {
+    pickedFile = fileInput.files[0] || null;
+    chosen.textContent = pickedFile ? `${pickedFile.name} (${pickedFile.size} bytes)` : '';
+    console.log('picked file =', pickedFile);
+  });
+
+  // Drag & Drop
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('drag');
+    if (!e.dataTransfer.files.length) return;
+    pickedFile = e.dataTransfer.files[0];
+    // input.files-এও সেট করে দিচ্ছি, যাতে FormData কাজ করে
+    const dt = new DataTransfer(); dt.items.add(pickedFile); fileInput.files = dt.files;
+    chosen.textContent = `${pickedFile.name} (${pickedFile.size} bytes)`;
+    console.log('dropped file =', pickedFile);
+  });
+
+  // Run
+  document.getElementById('run').addEventListener('click', async () => {
+    msg.textContent = '';
+    if (!pickedFile) { msg.textContent = 'Please choose a CSV first.'; return; }
+
+    const btn = document.getElementById('run');
+    btn.disabled = true; const old = btn.textContent; btn.textContent = '⏳ Uploading & Running...';
+
+    try {
+      const fd = new FormData();
+      fd.append('csv', pickedFile);  // KEY অবশ্যই 'csv'
+      for (const [k,v] of fd.entries()) console.log('FormData:', k, v?.name || v);
+
+      const res = await fetch(RUN_URL, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCSRF(), 'X-Requested-With': 'XMLHttpRequest' },
+        body: fd,
+        credentials: 'same-origin' // কুকি পাঠাতে
+      });
+
+      const text = await res.text();       // একবার পড়ুন (error হলেও text পাবেন)
+      console.log("HTTP", res.status, res.statusText, text);
+      if (!res.ok) throw new Error(text || 'Request failed');
+
+      const data = JSON.parse(text || "{}");
+      renderRows(data.rows || []);
+      msg.textContent = `Ingested: ${data.ingested || 0}, Predicted: ${(data.rows || []).length} product(s).`;
+    } catch (err) {
+      console.error(err);
+      msg.textContent = 'Failed: ' + (err.message || err);
+      tbody.innerHTML = '<tr><td colspan="3" class="muted">No results.</td></tr>';
+    } finally {
+      btn.disabled = false; btn.textContent = old;
+    }
+  });
+
+  // --- Render helpers ---
+  function renderRows(rows){
+    tbody.innerHTML = '';
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="3" class="muted">No results.</td></tr>';
+      return;
+    }
+    for (const r of rows){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHTML(r.product)}</td>
+        <td>${r.date}</td>
+        <td class="right">${fmt(r.pred)}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+  function fmt(x){
+    return new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+  }
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'":'&#39;'}[m]));
+  }
+});
+</script>
+{% endblock %}

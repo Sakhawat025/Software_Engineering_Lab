@@ -1,0 +1,174 @@
+{% extends "layouts/base_dash.html" %}
+{% load static %}
+
+{% block title %}AI Inventory · Home{% endblock %}
+{% block page_title %}Home{% endblock %}
+
+{% block content %}
+  <section id="view-home" class="panel">
+    <div class="section-title">
+      <h3 style="margin:0">User & Organization details</h3>
+      <a class="link" href="#update">Update details →</a>
+    </div>
+    <p class="muted" style="margin-top:-2px">These fields feed the AI forecasting (calendar, constraints, economics).</p>
+
+    <div class="grid-2" id="detailsGrid">
+      <div class="kv"><b>Business / Org Name</b><span id="d-org">{{ settings.org|default:"—" }}</span></div>
+      <div class="kv"><b>Industry</b><span id="d-industry">{{ settings.industry|default:"—" }}</span></div>
+      <div class="kv"><b>Default Currency</b><span id="d-currency">{{ settings.currency|default:"—" }}</span></div>
+      <div class="kv"><b>Primary Timezone</b><span id="d-timezone">{{ settings.timezone|default:"—" }}</span></div>
+      <div class="kv"><b>Warehouses / Locations</b><span id="d-warehouses">{{ settings.warehouses|default:"—" }}</span></div>
+      <div class="kv"><b>Working Days</b><span id="d-working-days">{{ settings.workingDays|default:"—" }}</span></div>
+      <div class="kv"><b>Forecast Horizon</b><span id="d-horizon">{{ settings.horizon|default:"—" }}</span></div>
+      <div class="kv"><b>Default Lead Time (days)</b><span id="d-lead">{{ settings.lead|default:"—" }}</span></div>
+      <div class="kv"><b>Service Level</b><span id="d-service">{{ settings.service|default:"—" }}%</span></div>
+      <div class="kv"><b>SKU Count</b><span id="d-skus">{{ settings.skus|default:"—" }}</span></div>
+      <div class="kv"><b>Avg Unit Price</b><span id="d-price">{{ settings.price|default:"—" }}</span></div>
+      <div class="kv"><b>Contact Email</b><span id="d-email">{{ settings.email|default:"—" }}</span></div>
+      <div class="kv"><b>Contact Phone</b><span id="d-phone">{{ settings.phone|default:"—" }}</span></div>
+    </div>
+
+    <div style="margin-top:10px">
+      <div class="plan-card">
+        <div class="plan-main">
+          <span class="tag">Pricing Plan:</span>
+          <b>{{ plan.name|default:"Free" }}</b>
+          <span class="muted">— {{ plan.summary|default:"Basic features enabled" }}</span>
+        </div>
+        <a class="btn" href="{% url 'pricing_app:pricing_plan' %}">Change / Add Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="update" class="panel" style="margin-top:14px">
+    <h3 style="margin:0 0 10px">Update details</h3>
+
+    <form id="updateForm" method="post" action="{% url 'update_Profile' %}">
+      {% csrf_token %}
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="id_org">Business / Org Name</label>
+          {{ form.org }}
+        </div>
+        <div class="field">
+          <label for="id_industry">Industry</label>
+          {{ form.industry }}
+        </div>
+        <div class="field">
+          <label for="id_currency">Default Currency</label>
+          {{ form.currency }}
+        </div>
+        <div class="field">
+          <label for="id_timezone">Primary Timezone</label>
+          {{ form.timezone }}
+        </div>
+        <div class="field">
+          <label for="id_warehouses">Warehouses / Locations</label>
+          {{ form.warehouses }}
+        </div>
+        <div class="field">
+          <label for="id_workingDays">Working Days</label>
+          {{ form.workingDays }}
+        </div>
+        <div class="field">
+          <label for="id_horizon">Forecast Horizon</label>
+          {{ form.horizon }}
+        </div>
+        <div class="field">
+          <label for="id_lead">Default Lead Time (days)</label>
+          {{ form.lead }}
+        </div>
+        <div class="field">
+          <label for="id_service">Service Level (%)</label>
+          {{ form.service }}
+        </div>
+        <div class="field">
+          <label for="id_skus">SKU Count</label>
+          {{ form.skus }}
+        </div>
+        <div class="field">
+          <label for="id_price">Avg Unit Price</label>
+          {{ form.price }}
+        </div>
+        <div class="field">
+          <label for="id_email">Contact Email</label>
+          {{ form.email }}
+        </div>
+        <div class="field">
+          <label for="id_phone">Contact Phone</label>
+          {{ form.phone }}
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+        <button type="reset" class="btn">Reset</button>
+        <button type="submit" class="btn primary">Save Changes</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .plan-card {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* Shift the button to the right */
+    .plan-card .btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #008CBA;
+      color: #fff;
+      cursor: pointer;
+      margin-left: auto; /* This forces the button to align to the right */
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 8px 10px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .btn.primary {
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}
