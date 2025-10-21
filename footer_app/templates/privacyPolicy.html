@@ -1,0 +1,123 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}AI Inventory — Privacy Policy{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== Scope everything to #privacy ===== */
+  #privacy{
+    --peach-bg:#fff1eb;
+    --text:#151515;
+    --muted:#666;
+  }
+  #privacy .container{max-width:1180px;margin:0 auto;padding:0 20px}
+  #privacy a{color:#1a73e8}
+
+  /* Background (flat color + subtle mesh/waves like your static file) */
+  #privacy .bg{position:relative; isolation:isolate; background:var(--peach-bg)}
+  #privacy .bg::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(800px 400px at 88% 14%, rgba(255,188,170,.22), transparent 60%),
+      radial-gradient(600px 300px at 12% 86%, rgba(255,175,155,.18), transparent 60%);
+    mix-blend-mode:multiply;
+  }
+  #privacy .bg::after{
+    content:""; position:fixed; right:-10%; bottom:-2%; width:900px; height:420px;
+    z-index:0; opacity:.5; pointer-events:none;
+    background:url('data:image/svg+xml;utf8,\
+    <svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">\
+      <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">\
+        <stop offset="0%" stop-color="#ffd1c1"/><stop offset="100%" stop-color="#ffe0d4"/>\
+      </linearGradient></defs>\
+      <g fill="none" stroke="url(#g)" stroke-width="1.2" opacity="0.85">\
+        <path d="M-20,340 C120,280 220,300 360,260 520,210 620,260 800,220 920,195 980,210 1000,205"/>\
+        <path d="M-20,360 C140,300 240,325 380,285 540,235 640,275 810,245 940,225 1000,230 1020,225"/>\
+        <path d="M-20,380 C160,320 260,345 400,305 560,260 660,290 820,270 960,255 1020,255 1040,250"/>\
+      </g></svg>');
+    background-size:cover; background-repeat:no-repeat;
+  }
+
+  /* Hero */
+  #privacy .hero{position:relative; z-index:1; text-align:center; padding:44px 0 14px}
+  #privacy .hero h1{margin:0 0 8px; font-size:clamp(1.2rem,2.4vw,1.8rem); color:#1c1c1c}
+  #privacy .hero p{margin:0; color:var(--muted)}
+
+  /* Content */
+  #privacy .stack{position:relative; z-index:1; padding:10px 0 40px}
+  #privacy .card{
+    background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:16px;
+    padding:20px; box-shadow:0 12px 30px rgba(0,0,0,.07);
+    max-width:1040px; margin:12px auto;
+  }
+  #privacy .pill{
+    display:inline-block; background:#fff1e9; border:1px solid #ffd2b6;
+    color:#a8551a; font-weight:700; border-radius:999px; padding:6px 10px; margin-bottom:8px;
+  }
+  #privacy .muted{color:var(--muted)}
+  #privacy ul{margin-left:18px}
+</style>
+
+<main id="privacy" role="main" aria-labelledby="privacy-title">
+  <div class="bg">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 id="privacy-title">Privacy Policy</h1>
+        <p>How we collect, use, and protect your data.</p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="stack">
+      <article class="card">
+        <span class="pill">Overview</span>
+        <h2>Privacy Policy</h2>
+        <p class="muted">
+          This Privacy Policy explains how <strong>AI Inventory Forecasting</strong> (“we”, “us”, “our”) collects,
+          uses, discloses and protects personal data when you use our products and services. It also explains your
+          rights and how to exercise them. <strong>Last updated:</strong> September 6, 2025.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Data</span>
+        <h3>Data we collect</h3>
+        <ul>
+          <li>Account &amp; contact data</li>
+          <li>Inventory &amp; transactional data</li>
+          <li>Usage &amp; analytics</li>
+          <li>Payment data</li>
+          <li>Support &amp; communications</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Use</span>
+        <h3>How we use your data</h3>
+        <ul>
+          <li>Provide services</li>
+          <li>Account management</li>
+          <li>Security &amp; compliance</li>
+          <li>Product improvement</li>
+          <li>Legal obligations</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Rights</span>
+        <h3>Your Rights</h3>
+        <p>
+          You have rights under GDPR/CCPA including access, rectification, deletion, portability, and objection.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Contact</span>
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:privacy@yourdomain.com">privacy@ai_inventory.com</a></p>
+      </article>
+    </section>
+  </div>
+</main>
+{% endblock %}

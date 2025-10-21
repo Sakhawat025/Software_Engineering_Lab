@@ -1,0 +1,92 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}AI Inventory — Community{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== Scoped to #community ===== */
+  #community .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Full soft-peach backdrop like screenshot */
+  #community .bg{
+    background:linear-gradient(180deg,#fff3ee 0%, #ffe3d8 55%, #ffd6c8 100%);
+    padding:64px 0 80px;
+  }
+
+  /* Top hero */
+  #community .hero{position:relative;text-align:center;margin-bottom:56px}
+  #community .hero h1{
+    margin:0 0 .5rem; font-weight:800;
+    font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:.2px; color:#1c1c1c;
+  }
+  #community .hero p{margin:0;color:var(--muted, #666);font-size:clamp(.95rem,1.6vw,1.05rem)}
+
+  /* Illustration block spacing */
+  #community .illus-wrap{display:grid;place-items:center;margin:52px 0 28px}
+  #community .illus{width:240px;max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.08))}
+
+  /* Section title & copy under illustration */
+  #community .section-title{margin:6px 0 10px;text-align:center;font-size:clamp(1.2rem,2.4vw,1.6rem)}
+  #community .section-copy{
+    margin:0 auto; text-align:center; color:#333; line-height:1.6;
+    max-width:640px; font-size:clamp(.95rem,1.4vw,1.02rem)
+  }
+
+  /* CTA button (pill) with small square icon */
+  #community .cta{
+    display:inline-flex; align-items:center; gap:.6rem; margin-top:18px;
+    padding:.7rem 1.05rem; border-radius:999px;
+    background:#fff; border:1px solid rgba(0,0,0,.08);
+    box-shadow:0 4px 10px rgba(0,0,0,.06);
+    color:#111; text-decoration:none; font-weight:800;
+  }
+  #community .cta .dot{
+    width:14px; height:14px; border-radius:3px; display:inline-block;
+    background:linear-gradient(180deg,#4aa8ff,#2b8dff);
+  }
+  #community .cta:hover{transform:translateY(-1px)}
+  #community .cta:active{transform:translateY(0)}
+
+  /* Responsive spacing */
+  @media (max-width:720px){
+    #community .bg{padding:56px 0 68px}
+    #community .illus-wrap{margin:42px 0 22px}
+  }
+</style>
+
+<main id="community" role="main" aria-labelledby="community-title">
+  <div class="bg">
+    <section class="hero">
+      <div class="container">
+        <h1 id="community-title">Join the AI Inventory Community</h1>
+        <p>Connect with us on social platforms and be part of the community.</p>
+      </div>
+    </section>
+
+    <section class="illustration">
+      <div class="container">
+        <div class="illus-wrap">
+          <!-- Bento-style illustration (inline SVG so no static file needed) -->
+          <svg class="illus" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="70" y="30" width="220" height="160" rx="14" fill="#ffffff" stroke="#ececec"/>
+            <rect x="86" y="46" width="84" height="56" rx="6" fill="#dbeafe"/>
+            <rect x="186" y="46" width="84" height="56" rx="6" fill="#fde2ef"/>
+            <rect x="86" y="116" width="84" height="56" rx="6" fill="#fff3c4"/>
+            <rect x="186" y="116" width="84" height="56" rx="6" fill="#eadcff"/>
+          </svg>
+        </div>
+
+        <h2 class="section-title">Join us on Facebook</h2>
+        <p class="section-copy">
+          Follow our Facebook community to get updates, tips, and connect with other users.
+        </p>
+        <p style="text-align:center">
+          <a class="cta" href="https://www.facebook.com/YourCommunityLink" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span> Join now
+          </a>
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Terms of Service — AI Inventory{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== Scope all styles to #tos ===== */
+  #tos{
+    --peach-bg:#fff8f5;
+    --text:#151515;
+    --muted:#555;
+  }
+  #tos main{max-width:1000px;margin:36px auto;padding:0 20px}
+  #tos .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Page background (solid like your static file) */
+  #tos .bg{background:var(--peach-bg)}
+
+  /* Card / content blocks */
+  #tos .card{
+    background:#fff; border-radius:12px; padding:24px;
+    box-shadow:0 6px 18px rgba(0,0,0,.06); margin-bottom:20px;
+  }
+  #tos h2,#tos h3{color:#2c3e50; margin-top:0}
+  #tos .muted{color:var(--muted)}
+  #tos ul{margin-left:18px}
+</style>
+
+<section id="tos" class="bg" role="main" aria-labelledby="tos-title">
+  <main>
+    <section class="card">
+      <h2 id="tos-title">Terms of Service</h2>
+      <p class="muted">
+        These Terms of Service (“Terms”) govern your use of AI Inventory Forecasting services.
+        By creating an account or using the system, you agree to these Terms.
+      </p>
+      <p><strong>Last updated:</strong> September 6, 2025</p>
+    </section>
+
+    <section class="card">
+      <h3>1. Eligibility &amp; Accounts</h3>
+      <ul>
+        <li>You must be at least 18 years old and capable of entering into binding contracts.</li>
+        <li>You are responsible for maintaining the confidentiality of your account and password.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>2. Use of Services</h3>
+      <ul>
+        <li>You may use the services only for lawful business purposes.</li>
+        <li>You agree not to misuse the system (e.g., attempt unauthorized access, inject malicious code, or abuse APIs).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>3. Subscription &amp; Payment</h3>
+      <ul>
+        <li>Fees are billed on a subscription basis. You authorize us to charge your payment method on recurring intervals.</li>
+        <li>No refunds are provided unless required by law.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>4. Data Ownership &amp; Rights</h3>
+      <ul>
+        <li>You retain all rights to the inventory and business data you upload.</li>
+        <li>You grant us a license to process that data solely to provide forecasting services.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>5. Service Availability</h3>
+      <ul>
+        <li>We strive for high availability but do not guarantee uninterrupted or error-free service.</li>
+        <li>We may suspend access for maintenance or security reasons.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>6. Limitation of Liability</h3>
+      <p class="muted">
+        We are not liable for indirect, incidental, or consequential damages, or loss of profits, arising from the use of the system.
+        Our total liability will not exceed the fees paid in the 12 months prior to the claim.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>7. Termination</h3>
+      <ul>
+        <li>You may stop using the services at any time.</li>
+        <li>We may suspend or terminate access for breach of these Terms or unlawful activity.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h3>8. Governing Law &amp; Dispute Resolution</h3>
+      <p class="muted">
+        These Terms are governed by the laws of your primary service region.
+        Disputes will be resolved through binding arbitration or courts of competent jurisdiction.
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>9. Changes to Terms</h3>
+      <p class="muted">
+        We may update these Terms from time to time. Continued use of the service means acceptance of updated Terms.
+      </p>
+    </section>
+  </main>
+</section>
+{% endblock %}

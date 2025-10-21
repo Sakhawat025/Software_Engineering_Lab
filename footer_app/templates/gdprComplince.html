@@ -1,0 +1,236 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}AI Inventory — GDPR Compliance{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== THEME (flat background) ===== */
+  :root{
+    --peach-bg:#fff1eb;        /* single background color */
+    --ink:#1c120e; --ink-2:#2a1a14;
+    --text:#151515; --muted:#666; --white:#fff; --accent:#f38b3f;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    min-height:100vh;display:flex;flex-direction:column;
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    color:var(--text);
+    background:var(--peach-bg);   /* single color */
+    position:relative;overflow-x:hidden;
+  }
+  main{flex:1}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ===== Micro background design ===== */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(800px 400px at 88% 14%, rgba(255,188,170,.22), transparent 60%),
+      radial-gradient(600px 300px at 12% 86%, rgba(255,175,155,.18), transparent 60%);
+    mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";position:fixed;right:-10%;bottom:-2%;width:900px;height:420px;z-index:0;opacity:.5;pointer-events:none;
+    background:url('data:image/svg+xml;utf8,\
+    <svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">\
+      <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">\
+        <stop offset="0%" stop-color="#ffd1c1"/><stop offset="100%" stop-color="#ffe0d4"/>\
+      </linearGradient></defs>\
+      <g fill="none" stroke="url(#g)" stroke-width="1.2" opacity="0.85">\
+        <path d="M-20,340 C120,280 220,300 360,260 520,210 620,260 800,220 920,195 980,210 1000,205"/>\
+        <path d="M-20,360 C140,300 240,325 380,285 540,235 640,275 810,245 940,225 1000,230 1020,225"/>\
+        <path d="M-20,380 C160,320 260,345 400,305 560,260 660,290 820,270 960,255 1020,255 1040,250"/>\
+      </g></svg>');
+    background-size:cover;background-repeat:no-repeat;
+  }
+
+  /* ===== Hero ===== */
+  .hero{z-index:1;position:relative;text-align:center;padding:44px 0 14px}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.2rem,2.4vw,1.8rem)}
+  .hero p{margin:0;color:var(--muted)}
+
+  /* ===== Content cards ===== */
+  .stack{z-index:1;position:relative;padding:10px 0 40px}
+  .card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.07);max-width:1040px;margin:12px auto}
+  .card h2,.card h3{margin-top:0}
+  .pill{display:inline-block;background:#fff1e9;border:1px solid #ffd2b6;color:#a8551a;font-weight:700;border-radius:999px;padding:6px 10px;margin-bottom:8px}
+  .muted{color:var(--muted)}
+  ul{margin-left:18px}
+
+  /* ===== DSAR form ===== */
+  .form{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .form .full{grid-column:1/-1}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-weight:700}
+  .field input,.field select,.field textarea{
+    padding:10px 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;font:inherit
+  }
+  .submit{
+    background:var(--accent);color:#fff;border:1px solid #e07d36;border-radius:12px;
+    padding:12px 16px;font-weight:800;cursor:pointer
+  }
+
+  /* ===== Footer (shared) ===== */
+  footer{background:var(--ink);color:#efefef;position:relative;border-top:1px solid var(--ink-2)}
+  footer::before{content:"";position:absolute;top:-22px;left:0;right:0;height:22px;background:linear-gradient(180deg, rgba(28,18,14,0) 0%, rgba(28,18,14,.6) 70%, var(--ink) 100%)}
+  .footer-inner{max-width:1180px;margin:0 auto;padding:22px 20px}
+  .social{display:flex;justify-content:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18)}
+  .icon{width:20px;height:20px;fill:#fff}
+  .links{display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .links a{color:#f3f3f3;text-decoration:none;font-weight:700;padding:14px}
+  .links a + a{border-left:1px solid rgba(255,255,255,.25)}
+  .links a:hover{color:#ffd4c6}
+  .copy{color:#bfbfbf;text-align:center;padding:12px 0 6px;font-size:.92rem}
+
+  @media (max-width:900px){ .nav{display:none} .form{grid-template-columns:1fr} }
+</style>
+
+<main>
+    <section class="hero">
+      <div class="container">
+        <h1>GDPR Compliance</h1>
+        <p>Information for EU/EEA users about data rights, processing bases and how to make a request.</p>
+      </div>
+    </section>
+
+    <section class="stack">
+      <article class="card">
+        <span class="pill">Controller</span>
+        <h2>Data Controller & Representative</h2>
+        <p><strong>AI Inventory Forecasting, Inc.</strong><br>
+          123 Example Street, Anytown, EU / US<br>
+          Email: <a href="mailto:privacy@yourdomain.com">privacy@yourdomain.com</a></p>
+        <p class="muted">If required, we appoint an EU/UK representative per Art. 27 GDPR and will provide details upon request.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Bases</span>
+        <h3>Lawful Bases for Processing (Art. 6)</h3>
+        <ul>
+          <li><strong>Contract</strong> – to provide the service, forecasts, and account functions.</li>
+          <li><strong>Legitimate Interests</strong> – security, abuse prevention, and improvement (balanced with your rights).</li>
+          <li><strong>Legal Obligation</strong> – tax, accounting, fraud prevention.</li>
+          <li><strong>Consent</strong> – optional comms and certain cookies/analytics where required.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Data</span>
+        <h3>Categories of Personal Data</h3>
+        <ul>
+          <li>Identity & contact (name, email, company, billing details).</li>
+          <li>Usage & device (IP, logs, events, crash reports).</li>
+          <li>Inventory/transactional data you upload (SKUs, sales, on-hand).</li>
+          <li>Support content and attachments.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Retention</span>
+        <h3>Retention Periods (Art. 5(1)(e))</h3>
+        <ul>
+          <li>Account & billing: up to <strong>7 years</strong> or per law.</li>
+          <li>Inventory/transactional: active subscription + up to <strong>5 years</strong>.</li>
+          <li>Security logs: <strong>90–365 days</strong> depending on type.</li>
+        </ul>
+        <p class="muted">You can request earlier deletion; backups/legal holds may delay immediate removal.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Recipients</span>
+        <h3>Sharing & Sub-processors (Art. 28)</h3>
+        <p>We use vetted service providers (cloud hosting, email, payments, analytics). All operate under DPAs with security and confidentiality obligations.</p>
+        <p class="muted">A current list of sub-processors is available on request.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Transfers</span>
+        <h3>International Transfers (Chapter V)</h3>
+        <p>Where data is transferred outside the EEA/UK, we rely on adequacy decisions or Standard Contractual Clauses (SCCs) and implement supplementary measures.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Security</span>
+        <h3>Security Measures (Art. 32)</h3>
+        <ul>
+          <li>Encryption in transit (TLS) and at rest (AES-256/KMS).</li>
+          <li>MFA, RBAC, least-privilege, audit logs.</li>
+          <li>WAF, rate limiting, automated backups & DR.</li>
+          <li>Vulnerability scanning and periodic penetration testing.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Rights</span>
+        <h3>Your GDPR Rights</h3>
+        <ul>
+          <li>Access, Rectification, Erasure, Restriction, Portability, Objection.</li>
+          <li>Withdraw consent (where processing is based on consent).</li>
+          <li>Lodge a complaint with a Supervisory Authority.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="pill">Automated</span>
+        <h3>Automated Decision-Making</h3>
+        <p>Our forecasting models provide suggestions (e.g., ROP/EOQ) but do not make legally significant decisions about individuals without human review.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Cookies</span>
+        <h3>Cookies & Analytics</h3>
+        <p>We use strictly necessary cookies for authentication and preferences. Analytics/marketing cookies are only set with your consent (where required) and can be managed in cookie settings.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Contact</span>
+        <h3>Data Protection Officer (DPO)</h3>
+        <p>Email: <a href="mailto:dpo@yourdomain.com">dpo@yourdomain.com</a></p>
+      </article>
+
+      <article class="card">
+        <span class="pill">Supervisory Authority</span>
+        <h3>Right to Complain</h3>
+        <p>You can complain to your local Supervisory Authority. For example: <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">see the EDPB list</a>.</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">DSAR</span>
+        <h2>Submit a Data Request</h2>
+        <p class="muted">Use this form to exercise your rights. We’ll verify your identity before responding.</p>
+        <form class="form" method="POST">
+            {% csrf_token %}
+            <div class="field"><label for="fname">First name</label><input id="fname" name="fname" required/></div>
+            <div class="field"><label for="lname">Last name</label><input id="lname" name="lname" required/></div>
+            <div class="field full"><label for="email">Email</label><input id="email" type="email" name="email" required/></div>
+            <div class="field"><label for="country">Country</label><input id="country" name="country"/></div>
+            <div class="field"><label for="relation">Relationship</label>
+              <select id="relation" name="relation">
+                <option>Customer</option><option>End-user (invited)</option><option>Website visitor</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="type">Request type</label>
+              <select id="type" name="type">
+                <option>Access (copy of my data)</option>
+                <option>Rectification (fix my data)</option>
+                <option>Erasure (delete my data)</option>
+                <option>Restriction / Objection</option>
+                <option>Portability (export)</option>
+              </select>
+            </div>
+            <div class="field full"><label for="details">Details</label><textarea id="details" name="details" rows="4" placeholder="Describe your request"></textarea></div>
+            <div class="field full"><button class="submit" type="submit">Submit Request</button></div>
+        </form>
+      </article>
+
+      <article class="card">
+        <span class="pill">Updates</span>
+        <h3>Changes to this Notice</h3>
+        <p>We may update this page to reflect legal or product changes. <strong>Last updated:</strong> 06 Sep 2025.</p>
+      </article>
+    </section>
+  </main>
+{% endblock %}

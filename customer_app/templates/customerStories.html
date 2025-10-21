@@ -1,0 +1,166 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Customer Stories{% endblock %}
+
+{% block content %}
+  <!-- HERO PANEL -->
+  <div class="hero-wrap">
+    <section class="hero container" aria-label="Customers hero">
+      <h1>A satisfied customer is our best reward</h1>
+      <p>Read how teams saw a measurable impact on service levels, stock-outs, and working capital after switching to <b>AI Inventory</b>.</p>
+    </section>
+  </div>
+
+  <!-- TABS -->
+  <section class="tabs">
+    <div class="container">
+      <div class="tab-head" role="tablist" aria-label="Customers Tabs">
+        <button class="tab-btn" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">Testimonials</button>
+        <button class="tab-btn" role="tab" id="tab-case" aria-controls="panel-case" aria-selected="false">Case study</button>
+      </div>
+
+      <div class="tab-panels">
+        <!-- Testimonials panel -->
+        <div id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+          <div class="grid">
+            <article class="card">
+              <span class="pill">Retail</span>
+              <h3>“Stock-outs dropped by 42% within 8 weeks.”</h3>
+              <p>AI Inventory helped us optimize ROP/EOQ and prioritize SKUs by ABC class. Planners now spend minutes, not hours.</p>
+              <p><b>Ops Manager, D2C Apparel</b></p>
+            </article>
+            <article class="card">
+              <span class="pill">Distributor</span>
+              <h3>“We freed up 27% working capital.”</h3>
+              <p>Safety stock got right-sized per location and lead-time variability. Our fill-rate improved without overstock.</p>
+              <p><b>Supply Lead, Auto Parts</b></p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Case study panel -->
+        <div id="panel-case" role="tabpanel" aria-labelledby="tab-case" hidden>
+          <div class="grid">
+            <article class="card">
+              <span class="pill">FMCG</span>
+              <h3>Seasonality + promo tagging cut excess by 28%</h3>
+              <p><b>Challenge:</b> seasonal spikes causing over-ordering.<br>
+                 <b>Approach:</b> 7/14/30-day forecast, promo outlier cleaning, policy by ABC/XYZ.<br>
+                 <b>Outcome:</b> excess −28%, on-shelf +11%.</p>
+            </article>
+            <article class="card">
+              <span class="pill">Wholesale</span>
+              <h3>5× faster planning with auto-PO suggestions</h3>
+              <p><b>Challenge:</b> multi-warehouse planning in spreadsheets.<br>
+                 <b>Approach:</b> service-level targets + ROP/EOQ by site, lead-time updates.<br>
+                 <b>Outcome:</b> 5× faster, OTIF +7 pts.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS for Tab functionality -->
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = {
+      'tab-test': document.getElementById('panel-test'),
+      'tab-case': document.getElementById('panel-case')
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.setAttribute('aria-selected', 'false'));
+        Object.values(panels).forEach(p => p.hidden = true);
+        btn.setAttribute('aria-selected', 'true');
+        const panel = panels[btn.id];
+        if (panel) panel.hidden = false;
+      });
+    });
+  </script>
+
+  <style>
+    /* ===== THEME ===== */
+    :root{
+      --peach-0:#fff8f5;
+      --peach-1:#ffe6dc;
+      --peach-2:#ffd4c6;
+      --ink:#1c120e;
+      --ink-2:#2a1a14;
+      --text:#151515;
+      --muted:#555;
+      --line:rgba(0,0,0,.08);
+      --pill:#ffe6dc;
+      --pill-border:#ffd5c7;
+      --accent:#ef6f53;
+      --badge:#e8876a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;flex-direction:column;min-height:100vh;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--peach-0) 0%, var(--peach-1) 50%, var(--peach-2) 100%);
+    }
+    main{flex:1}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+    /* ===== SHARED HEADER (Security page style) ===== */
+    .header{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.06)}
+    .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
+    .brand{display:flex;align-items:center;gap:.55rem}
+    .logoimg{height:34px;width:auto;display:block;border-radius:8px;padding:2px 4px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+    .nav{display:flex;gap:28px;align-items:center;justify-content:center}
+    .nav > a,.nav .dropdown > button{
+      color:#222;text-decoration:none;font-weight:700;padding:.35rem .5rem;border-radius:8px;background:transparent;border:0;cursor:pointer;font:inherit
+    }
+    .nav > a:hover,.nav .dropdown > button:hover{background:rgba(0,0,0,.06)}
+    .right{display:flex;justify-content:flex-end}
+    .login{font-weight:700;text-decoration:none;color:#222;padding:.5rem 1rem;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.6)}
+    .login:hover{background:#fff}
+
+    /* ===== Customers Hero (peach panel) ===== */
+    .hero-wrap{background:#fdded2;border-bottom:1px solid var(--line)}
+    .hero{padding:54px 0 40px;text-align:center}
+    .hero h1{margin:0;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.25}
+    .hero p{margin:.75rem auto 0;max-width:780px;color:#333;font-size:clamp(.98rem,1.1vw,1.05rem)}
+
+    /* trusted by line + badge */
+    .trusted{
+      display:flex;align-items:center;gap:16px;justify-content:center;margin:22px auto 0;max-width:900px
+    }
+    .trusted .line{height:2px;background:#efc6ba;flex:1;min-width:60px;border-radius:2px}
+    .trusted .badge{
+      font-size:.8rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+      background:var(--badge);color:#fff;padding:.3rem .7rem;border-radius:999px;
+      box-shadow:0 1px 0 rgba(0,0,0,.05)
+    }
+
+    /* ===== Tabs (Testimonials / Case study) ===== */
+    .tabs{padding:36px 0 64px;background:#fff}
+    .tab-head{
+      display:flex;gap:26px;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line);
+      position:sticky;top:70px;background:#fff;z-index:4
+    }
+    .tab-btn{
+      appearance:none;background:none;border:none;cursor:pointer;
+      font-weight:800;padding:14px 6px;margin:0 0 -1px;border-bottom:3px solid transparent;
+      font-size:clamp(1.06rem,1.6vw,1.2rem); /* একটু বড় */
+      color:#222
+    }
+    .tab-btn[aria-selected="true"]{border-color:var(--accent)}
+    .tab-panels{padding-top:22px}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg,#fff,#fff8f5);
+      border:1px solid var(--line);border-radius:14px;padding:18px;
+      box-shadow:0 6px 18px rgba(0,0,0,.04)
+    }
+    .card h3{margin:0 0 .4rem;font-size:1.08rem} /* font সামান্য বড় */
+    .card p{margin:.4rem 0;color:#444}
+    .pill{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:var(--pill);padding:.25rem .5rem;border-radius:999px;border:1px solid var(--pill-border);color:#8b3a2a}
+  </style>
+{% endblock %}

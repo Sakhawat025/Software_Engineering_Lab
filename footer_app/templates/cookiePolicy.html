@@ -1,0 +1,292 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Cookie Policy — AI Inventory{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== Scope to #cookies so other pages stay untouched ===== */
+  #cookies{
+    --peach-bg:#ffe9e1;
+    --text:#151515; --muted:#555;
+    --brand:#e67e22; --brand-ink:#a54f0f;
+  }
+  #cookies .container{max-width:1180px;margin:0 auto;padding:0 20px}
+  #cookies main{max-width:1000px;margin:34px auto;padding:0 20px}
+  #cookies .bg{background:var(--peach-bg)}
+
+  /* Cards / headings */
+  #cookies .card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-bottom:18px}
+  #cookies .muted{color:#666}
+  #cookies h1,#cookies h2,#cookies h3{margin:0 0 10px}
+  #cookies .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#fff0ea;color:#c94f17;border:1px solid #ffd8c6}
+
+  /* Quick summary */
+  #cookies .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  #cookies .summary-item{background:#fff;border:1px solid #f0e2dc;border-radius:12px;padding:14px}
+  #cookies .toc a{text-decoration:none;color:#2c3e50}
+  #cookies .toc a:hover{color:var(--brand)}
+  #cookies table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
+  #cookies thead th{text-align:left;font-weight:700;background:#fff6f2;border-bottom:1px solid #ffe3d8;padding:10px}
+  #cookies tbody td{border-bottom:1px solid #f4e7e2;padding:10px}
+  #cookies tbody tr:last-child td{border-bottom:0}
+  #cookies .note{font-size:13px;color:#666}
+
+  /* ===== Cookie Banner (fixed) ===== */
+  #cookies .cookie-banner{
+    position:fixed;left:16px;right:16px;bottom:16px;z-index:50;
+    background:#fff;border:1px solid #f0e2dc;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.12);
+    padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+  }
+  #cookies .cb-text{min-width:220px}
+  #cookies .cb-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* Buttons */
+  #cookies .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 16px 10px;font-weight:800;cursor:pointer;line-height:1}
+  #cookies .btn-outline{background:#fff;color:var(--brand);border:1.5px solid var(--brand);border-radius:12px;padding:10px 16px 10px;font-weight:800;cursor:pointer;line-height:1}
+  #cookies .btn:focus,#cookies .btn-outline:focus{outline:3px solid rgba(230,126,34,.25);outline-offset:2px}
+
+  /* Dialog */
+  #cookies dialog{width:min(720px,92vw);border:0;border-radius:16px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  #cookies dialog::backdrop{background:rgba(0,0,0,.35)}
+  #cookies .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eee}
+  #cookies .dlg-body{padding:18px;display:grid;gap:14px}
+  #cookies .toggle{display:flex;align-items:center;justify-content:space-between;background:#fff7f3;border:1px solid #ffe0d2;border-radius:12px;padding:12px}
+  #cookies .toggle input{width:44px;height:22px;cursor:pointer}
+  #cookies .dlg-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid #eee}
+</style>
+
+<section id="cookies" class="bg" role="main" aria-labelledby="cookies-title">
+  <main>
+    <!-- Hero / Summary -->
+    <section class="card">
+      <h2 id="cookies-title">Cookie Policy <span class="badge">Last updated: September 6, 2025</span></h2>
+      <p class="muted">This page explains which cookies we use, why we use them, and how you can control your choices.</p>
+      <div class="summary-grid" aria-label="Quick summary">
+        <div class="summary-item"><strong>We collect</strong><p class="muted">Session, preferences, analytics, optional marketing IDs.</p></div>
+        <div class="summary-item"><strong>Why</strong><p class="muted">Secure login, settings, performance measurement, product improvement.</p></div>
+        <div class="summary-item"><strong>Your control</strong><p class="muted">Use “Manage Cookies” to turn non-essential categories on/off.</p></div>
+      </div>
+    </section>
+
+    <!-- Quick actions -->
+    <section class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <span><strong>Consent status:</strong> <span id="consentStatus" class="badge">Not set</span></span>
+        <button id="openPrefs" class="btn">Manage Cookies</button>
+        <button id="acceptAll" class="btn">Accept all</button>
+        <button id="rejectAll" class="btn-outline">Reject non-essential</button>
+        <a href="#regions" class="note">See GDPR/CCPA notes</a>
+      </div>
+    </section>
+
+    <!-- TOC -->
+    <section class="card toc" aria-label="On this page">
+      <h3>On this page</h3>
+      <ul>
+        <li><a href="#what-are-cookies">1. What are cookies?</a></li>
+        <li><a href="#types">2. Types of cookies we use</a></li>
+        <li><a href="#third-party">3. Third-party cookies</a></li>
+        <li><a href="#regions">4. Region-specific information (GDPR/CCPA)</a></li>
+        <li><a href="#managing">5. Managing cookies</a></li>
+        <li><a href="#examples">6. Example cookie list</a></li>
+        <li><a href="#retention">7. Retention &amp; updates</a></li>
+        <li><a href="#contact">8. Contact</a></li>
+      </ul>
+    </section>
+
+    <!-- Sections -->
+    <section id="what-are-cookies" class="card">
+      <h3>1. What are cookies?</h3>
+      <p>Cookies are small text files saved on your device. They help websites remember actions, preferences, and session state to provide a consistent experience.</p>
+    </section>
+
+    <section id="types" class="card">
+      <h3>2. Types of cookies we use</h3>
+      <ul>
+        <li><strong>Strictly necessary:</strong> Required for login, security, and routing (cannot be disabled).</li>
+        <li><strong>Performance/Analytics:</strong> Usage metrics to improve features and forecasting accuracy (consent-based).</li>
+        <li><strong>Functional:</strong> Remembers language, theme, and layout (consent-based).</li>
+        <li><strong>Marketing:</strong> Measures campaign performance (only with consent).</li>
+      </ul>
+      <div style="overflow:auto;margin-top:12px">
+        <table aria-label="Cookie categories and purpose">
+          <thead><tr><th>Category</th><th>Examples</th><th>Purpose</th><th>Retention</th></tr></thead>
+          <tbody>
+            <tr><td>Strictly necessary</td><td>session_id, csrf_token</td><td>Secure login, routing</td><td>Session / up to 1 year</td></tr>
+            <tr><td>Analytics</td><td>_ga, _gid (if used)</td><td>Usage metrics</td><td>Up to 24 months</td></tr>
+            <tr><td>Functional</td><td>lang, theme, layout</td><td>Remember preferences</td><td>6–12 months</td></tr>
+            <tr><td>Marketing</td><td>ad_id, fbp (if used)</td><td>Campaign measurement</td><td>Up to 13 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Actual cookie names/retention may vary by deployment; changes will be reflected here.</p>
+    </section>
+
+    <section id="third-party" class="card">
+      <h3>3. Third-party cookies</h3>
+      <p>We may use trusted providers (e.g., analytics, payments). These providers set their own cookies in accordance with their policies and applicable law.</p>
+    </section>
+
+    <section id="regions" class="card">
+      <h3>4. Region-specific information</h3>
+      <p><strong>GDPR (EEA/UK):</strong> Lawful bases — <em>legitimate interests</em> (strictly necessary) and <em>consent</em> (analytics/functional/marketing). You can withdraw consent anytime via <em>Manage Cookies</em>.</p>
+      <p><strong>CCPA/CPRA (California):</strong> We do not sell personal information. Some analytics/advertising may be considered “sharing.” Use <em>Manage Cookies</em> or contact us to exercise rights including <em>Do Not Sell or Share</em>.</p>
+      <p><button id="ccpaOptOut" class="btn-outline">Do Not Sell or Share (opt-out ads)</button></p>
+    </section>
+
+    <section id="managing" class="card">
+      <h3>5. Managing cookies</h3>
+      <ul>
+        <li>Use the <strong>Manage Cookies</strong> dialog to control categories (except strictly necessary).</li>
+        <li>Browser controls: clear/block cookies via your browser’s privacy settings.</li>
+        <li>Blocking cookies may limit features (e.g., login session, saved preferences).</li>
+      </ul>
+      <p><button id="openPrefs2" class="btn">Manage Cookies</button></p>
+    </section>
+
+    <section id="examples" class="card">
+      <h3>6. Example cookie list</h3>
+      <div style="overflow:auto">
+        <table aria-label="Example cookies">
+          <thead><tr><th>Name</th><th>Provider</th><th>Category</th><th>Purpose</th><th>Expires</th></tr></thead>
+          <tbody>
+            <tr><td>session_id</td><td>AI Inventory</td><td>Strictly necessary</td><td>Maintain logged-in session</td><td>Session</td></tr>
+            <tr><td>lang</td><td>AI Inventory</td><td>Functional</td><td>Remember language preference</td><td>6 months</td></tr>
+            <tr><td>_ga</td><td>Analytics Provider</td><td>Analytics</td><td>Usage metrics</td><td>24 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="retention" class="card">
+      <h3>7. Retention &amp; updates</h3>
+      <p>We retain cookies only as long as necessary for the purposes above and update this policy to reflect changes in technology or legal requirements.</p>
+    </section>
+
+    <section id="contact" class="card">
+      <h3>8. Contact</h3>
+      <p>Questions or rights requests: <a href="mailto:privacy@aiinventory.example">privacy@ai_inventory.com</a></p>
+    </section>
+  </main>
+
+  <!-- Cookie Banner (fixed) -->
+  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie consent">
+    <div class="cb-text">
+      We use necessary cookies and, with your consent, analytics/functional/marketing cookies to improve your experience.
+    </div>
+    <div class="cb-actions">
+      <button id="bannerManage" class="btn">Manage Cookies</button>
+      <button id="bannerAccept" class="btn">Accept all</button>
+      <button id="bannerReject" class="btn-outline">Reject non-essential</button>
+    </div>
+  </div>
+
+  <!-- Manage Cookies Dialog -->
+  <dialog id="cookieDlg" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <h3 id="dlgTitle" style="margin:0">Manage Cookies</h3>
+      <button class="btn-outline" id="closeDlg" aria-label="Close">Close</button>
+    </div>
+    <form class="dlg-body" method="dialog">
+      <div class="toggle">
+        <div><strong>Strictly necessary</strong><br><span class="note">Always on for security and core features.</span></div>
+        <input type="checkbox" checked disabled aria-label="Strictly necessary always enabled">
+      </div>
+      <div class="toggle">
+        <div><strong>Analytics</strong><br><span class="note">Help us improve performance and features.</span></div>
+        <input type="checkbox" id="tAnalytics" aria-label="Toggle analytics">
+      </div>
+      <div class="toggle">
+        <div><strong>Functional</strong><br><span class="note">Save language, theme, layout preferences.</span></div>
+        <input type="checkbox" id="tFunctional" aria-label="Toggle functional">
+      </div>
+      <div class="toggle">
+        <div><strong>Marketing</strong><br><span class="note">Measure campaigns (only with consent).</span></div>
+        <input type="checkbox" id="tMarketing" aria-label="Toggle marketing">
+      </div>
+    </form>
+    <div class="dlg-actions">
+      <button class="btn-outline" id="dlgReject" type="button">Reject non-essential</button>
+      <button class="btn" id="dlgSave" type="button">Save preferences</button>
+      <button class="btn" id="dlgAccept" type="button">Accept all</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  /* ===== Simple client-side consent manager (localStorage demo) ===== */
+  (function(){
+    const KEY='cookie_prefs';
+
+    // Banner
+    const banner=document.getElementById('cookieBanner');
+    const bannerAccept=document.getElementById('bannerAccept');
+    const bannerReject=document.getElementById('bannerReject');
+    const bannerManage=document.getElementById('bannerManage');
+
+    // Dialog
+    const dlg=document.getElementById('cookieDlg');
+    const closeDlg=document.getElementById('closeDlg');
+    const tA=document.getElementById('tAnalytics');
+    const tF=document.getElementById('tFunctional');
+    const tM=document.getElementById('tMarketing');
+    const dlgAccept=document.getElementById('dlgAccept');
+    const dlgReject=document.getElementById('dlgReject');
+    const dlgSave=document.getElementById('dlgSave');
+
+    // Quick actions
+    const consentStatus=document.getElementById('consentStatus');
+    const acceptAllBtn=document.getElementById('acceptAll');
+    const rejectAllBtn=document.getElementById('rejectAll');
+    const openPrefs=document.getElementById('openPrefs');
+    const openPrefs2=document.getElementById('openPrefs2');
+
+    // Helpers
+    function getPrefs(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch{ return {}; } }
+    function setPrefs(obj){ localStorage.setItem(KEY, JSON.stringify(obj)); updateBadge(obj); }
+    function updateBadge(s){
+      const enabled=[];
+      if(s.analytics) enabled.push('Analytics');
+      if(s.functional) enabled.push('Functional');
+      if(s.marketing) enabled.push('Marketing');
+      consentStatus.textContent = (s.hasOwnProperty('analytics')||s.hasOwnProperty('functional')||s.hasOwnProperty('marketing'))
+        ? (enabled.length ? ('On: '+enabled.join(', ')) : 'Only necessary')
+        : 'Not set';
+    }
+    function loadToggles(s){ tA.checked=!!s.analytics; tF.checked=!!s.functional; tM.checked=!!s.marketing; }
+
+    function showBanner(){ banner.style.display='grid'; }
+    function acceptAll(){
+      const s={analytics:true,functional:true,marketing:true};
+      setPrefs(s); loadToggles(s); banner.style.display='none';
+    }
+    function rejectAll(){
+      const s={analytics:false,functional:false,marketing:false};
+      setPrefs(s); loadToggles(s); banner.style.display='none';
+    }
+
+    // Banner actions
+    bannerAccept.addEventListener('click',acceptAll);
+    bannerReject.addEventListener('click',rejectAll);
+    bannerManage.addEventListener('click',()=>{ loadToggles(getPrefs()); dlg.showModal(); });
+
+    // Dialog actions
+    closeDlg.addEventListener('click',()=>dlg.close());
+    dlgAccept.addEventListener('click',()=>{ acceptAll(); dlg.close(); });
+    dlgReject.addEventListener('click',()=>{ rejectAll(); dlg.close(); });
+    dlgSave.addEventListener('click',()=>{ const s={analytics:tA.checked,functional:tF.checked,marketing:tM.checked}; setPrefs(s); dlg.close(); banner.style.display='none'; });
+
+    // Quick bar actions
+    acceptAllBtn.addEventListener('click',acceptAll);
+    rejectAllBtn.addEventListener('click',rejectAll);
+    [openPrefs,openPrefs2].forEach(b=>b && b.addEventListener('click',()=>{ loadToggles(getPrefs()); dlg.showModal(); }));
+
+    // Init
+    const init=getPrefs(); updateBadge(init); loadToggles(init); showBanner();
+
+    // Optional: wire CCPA opt-out if present
+    const ccpa=document.getElementById('ccpaOptOut');
+    if(ccpa){ ccpa.addEventListener('click',()=>{ const s=getPrefs(); s.marketing=false; setPrefs(s); loadToggles(s); }); }
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "layouts/base_dash.html" %}
+{% load static %}
+
+{% block title %}AI Inventory · Help & Support{% endblock %}
+{% block page_title %}Support & Help{% endblock %}
+
+{% block content %}
+  <!-- Flash messages (Django messages framework) -->
+  {% if messages %}
+  <section class="panel" style="margin-bottom:10px">
+    {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- Help Center -->
+  <section class="panel">
+    <div class="section-title">
+      <h3 style="margin:0">Help Center</h3>
+    </div>
+    <p class="muted" style="margin-top:-2px">Quick guidance and links.</p>
+    <ul>
+      <li>Go to <b>Products → Update Product</b> to add or edit items.</li>
+      <li>Use <b>Inventory → Stock In</b> to receive items, and <b>Stock Out</b> to issue items.</li>
+      <li>Open <b>Inventory → Low Stock Alerts</b> to find items under threshold.</li>
+      <li>Organization settings live on <b>Home</b> → Update details.</li>
+    </ul>
+  </section>
+
+  <!-- Contact Support -->
+  <section class="panel">
+    <div class="section-title">
+      <h3 style="margin:0">Contact Support</h3>
+    </div>
+
+    {# same-URL POST: your help_Center_view handles GET/POST #}
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {# Non-field errors #}
+      {% if form.non_field_errors %}
+        <div class="alert error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="frow">
+        <div class="input">
+          <label for="{{ form.name.id_for_label }}">Name</label>
+          {{ form.name }}
+          {% if form.name.errors %}<div class="err">{{ form.name.errors|striptags }}</div>{% endif %}
+        </div>
+
+        <div class="input">
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}
+          {% if form.email.errors %}<div class="err">{{ form.email.errors|striptags }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="input">
+        <label for="{{ form.message.id_for_label }}">Message</label>
+        {{ form.message }}
+        {% if form.message.errors %}<div class="err">{{ form.message.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="row" style="gap:10px;margin-top:8px">
+        <button type="submit" class="btn primary">Send Message</button>
+        <button type="reset" class="btn">Reset</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .alert {padding:8px 10px;border-radius:8px;border:1px solid #eee;background:#fff;margin-bottom:8px}
+    .alert.success {border-color:#c7f0d8;background:#f2fff7}
+    .alert.error {border-color:#f6c7c7;background:#fff6f6}
+    .err {color:#b00020;font-size:12px;margin-top:4px}
+  </style>
+{% endblock %}

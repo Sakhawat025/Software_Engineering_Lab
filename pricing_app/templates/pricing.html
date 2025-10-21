@@ -1,0 +1,210 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Pricing - AI Inventory{% endblock %}
+
+{% block content %}
+<style>
+  :root{
+    --accent:#f38b3f;          /* peach / orange */
+    --accent-ink:#8a4d1f;
+    --bg-soft:#fff3ea;         /* soft peach background */
+    --ink:#1f2330;
+    --muted:#5b6577;
+    --card:#ffffff;
+    --ring:rgba(243,139,63,.35);
+  }
+
+  /* Page wrapper (keeps everything centered like your screenshot) */
+  .container{width:min(1040px, 92%); margin:0 auto}
+
+  /* ---- Hero ---- */
+  .hero{
+    position:relative;
+    padding:56px 0 22px;
+    background:
+      radial-gradient(1200px 420px at 50% -60px, var(--bg-soft), transparent 65%),
+      linear-gradient(#fff, #fff);
+    text-align:center;
+  }
+  .hero h1{
+    font-size:2.1rem; line-height:1.15; margin:0 0 8px; color:var(--ink); font-weight:900;
+  }
+  .hero p{
+    margin:0; color:var(--muted); font-size:1rem;
+  }
+
+  /* ---- Pricing ---- */
+  .pricing{position:relative; padding:12px 0 28px}
+  .plans{
+    display:grid; gap:18px; grid-template-columns:repeat(3,1fr);
+    margin-top:18px;
+  }
+  .plan{
+    position:relative;
+    background:var(--card);
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:16px;
+    padding:22px 18px 18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.07);
+    text-align:center;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .plan:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 40px rgba(0,0,0,.10);
+    border-color:var(--ring);
+  }
+  .plan .name{
+    font-weight:800; color:var(--accent);
+    display:flex; gap:8px; align-items:center; justify-content:center; margin-bottom:6px;
+    font-size:1.02rem;
+  }
+  .plan .price{font-size:1.2rem; font-weight:900; margin:6px 0 10px; color:var(--ink)}
+  .plan ul{ text-align:left; margin:0 auto 14px; padding-left:20px; max-width:320px}
+  .plan li{margin:.35rem 0; color:#333}
+  .plan .btn{
+    padding:12px 16px; border-radius:10px; border:1px solid #e07d36;
+    background:var(--accent); color:#fff; font-weight:800; text-decoration:none; display:inline-block
+  }
+  .plan .btn:hover{filter:brightness(.98)}
+  .plan.recommended{outline:3px solid var(--ring)}
+  .plan.recommended::after{
+    content:"Most popular";
+    position:absolute; top:14px; right:14px;
+    background:#fff7ef; color:var(--accent-ink); border:1px solid #ffd8b8;
+    padding:4px 8px; border-radius:999px; font-size:.72rem; font-weight:800;
+  }
+
+  /* ---- CTA row under cards ---- */
+  .cta{display:flex; gap:12px; justify-content:center; margin:16px auto 6px}
+  .btn, .btn-secondary{
+    padding:12px 16px; border-radius:10px; font-weight:800; text-decoration:none; display:inline-block
+  }
+  .btn{ background:var(--accent); color:#fff; border:1px solid #e07d36 }
+  .btn-secondary{ background:#fff; color:#333; border:1px solid rgba(0,0,0,.12) }
+  .btn:focus, .btn-secondary:focus{ outline:3px solid var(--ring); outline-offset:1px }
+
+  /* ---- Features (Photo/Function style) ---- */
+  .features{position:relative; padding:22px 0 40px}
+  .features h2{text-align:center; margin:0 0 12px; font-size:1.35rem; color:var(--ink)}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:16px; padding:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.07)
+  }
+  .card h3{margin:0 0 8px; font-size:1.05rem; color:var(--accent)}
+  .card p{margin:0 0 8px; color:var(--muted)}
+  .card ul{margin:0; padding-left:20px; color:#444}
+  .card ul li{margin:.25rem 0}
+
+  /* ---- Demo sections for anchors ---- */
+  .demo-section{ padding:28px 0 10px }
+  .demo-box{
+    border:1px dashed rgba(0,0,0,.15); border-radius:14px; padding:16px; background:#fff
+  }
+  .demo-box h4{ margin:0 0 8px; font-size:1.05rem; color:var(--ink) }
+  .demo-box p{ margin:0 0 12px; color:var(--muted) }
+  .toast{
+    display:none; margin-top:10px; font-weight:700; color:#155724;
+    background:#d4edda; border:1px solid #c3e6cb; padding:8px 10px; border-radius:8px
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 900px){ .plans{grid-template-columns:1fr 1fr} .grid{grid-template-columns:1fr 1fr} }
+  @media (max-width: 560px){ .plans{grid-template-columns:1fr} .grid{grid-template-columns:1fr} .hero{padding:44px 0 18px} }
+</style>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="pricing">
+    <div class="container">
+      <h1>Pricing Plans</h1>
+      <p>Simple tiers that scale with your SKU count and features.</p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="pricing">
+    <div class="plans container">
+      <!-- Basic -->
+      <article class="plan" id="plan-basic">
+        <div class="name">📦 Basic</div>
+        <div class="price">$29/month</div>
+        <ul>
+          <li>Up to 500 SKUs</li>
+          <li>Basic Forecast Engine</li>
+          <li>Email Support</li>
+        </ul>
+        <a class="btn" href="#select-basic" data-plan="Basic">Select Plan</a>
+      </article>
+
+      <!-- Pro (recommended) -->
+      <article class="plan recommended" id="plan-pro">
+        <div class="name">📊 Pro</div>
+        <div class="price">$79/month</div>
+        <ul>
+          <li>Up to 5,000 SKUs</li>
+          <li>Advanced Forecast Engine</li>
+          <li>Priority Support</li>
+          <li>Inventory Alerts</li>
+        </ul>
+        <a class="btn" href="#select-pro" data-plan="Pro">Select Plan</a>
+      </article>
+
+      <!-- Enterprise -->
+      <article class="plan" id="plan-enterprise">
+        <div class="name">🏢 Enterprise</div>
+        <div class="price">Custom Pricing</div>
+        <ul>
+          <li>Unlimited SKUs</li>
+          <li>All Features Included</li>
+          <li>Dedicated Account Manager</li>
+          <li>Custom Integrations</li>
+        </ul>
+        <a class="btn" href="{% url 'contact_us' %}" data-plan="Enterprise">Contact Sales</a>
+      </article>
+    </div>
+
+    <!-- CTA Row -->
+    <div class="cta container">
+      <a class="btn" href="{% url 'inventory_app:inventory' %}">See a Sample Forecast</a>
+      <a class="btn-secondary" href="#try-your-csv">Try with Your CSV</a>
+    </div>
+  </section>
+</main>
+<script>
+  // Tiny interactivity: show a toast when buttons are clicked or CSV provided.
+  (function(){
+    // Plan buttons -> simple alert (replace with real routes later)
+    document.querySelectorAll('[data-plan]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        // keep anchors working as fragments but also give quick feedback
+        const plan = e.currentTarget.getAttribute('data-plan');
+        if(plan){ window.setTimeout(()=>alert(plan + " plan selected. Hook this to your checkout or contact flow."), 0); }
+      });
+    });
+
+    // CSV demo
+    const csvInput = document.getElementById('csvInput');
+    const csvBtn = document.getElementById('csvBtn');
+    const toast = document.getElementById('csvToast');
+
+    function showToast(){
+      toast.style.display = 'block';
+      setTimeout(()=>{ toast.style.display = 'none'; }, 3500);
+    }
+
+    csvBtn.addEventListener('click', function(){
+      if(!csvInput.files || !csvInput.files.length){
+        alert('Please choose a CSV file first.');
+        return;
+      }
+      // Simple read to confirm file presence (no upload, client-side only)
+      const file = csvInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(){ showToast(); };
+      reader.readAsText(file);
+    });
+  })();
+</script>
+{% endblock %}
